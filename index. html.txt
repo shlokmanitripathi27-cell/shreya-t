@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffd6e7;
+    font-family: 'Comic Sans MS', cursive;
+  }
+
+  .box {
+    text-align: center;
+    z-index: 10;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    color: #d63384;
+    margin-bottom: 40px;
+  }
+
+  button {
+    font-size: 1.2rem;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff4d88;
+    color: white;
+    margin-right: 20px;
+  }
+
+  #no {
+    background: white;
+    color: #d63384;
+    position: absolute;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Hide YouTube iframe */
+  iframe {
+    display: none;
+  }
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<!-- YouTube hidden player -->
+<iframe id="yt"
+  src="https://www.youtube.com/embed/5wZ9Y2YjzHQ?enablejsapi=1&loop=1&playlist=5wZ9Y2YjzHQ"
+  allow="autoplay">
+</iframe>
+
+<div class="box">
+  <h1>Will you be my Valentine? 💕</h1>
+  <button id="yes" onclick="yesClick()">Yes 💖</button>
+  <button id="no">No 😜</button>
+  <p style="color:#d63384; font-size:0.9rem;">
+    (tap anywhere for music 🎶)
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yt = document.getElementById("yt");
+  let musicStarted = false;
+
+  // FAST movement
+  function moveNoFast() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // giggle shake
+    noBtn.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+  }
+
+  // make it aggressive 😈
+  noBtn.addEventListener("mouseover", moveNoFast);
+  noBtn.addEventListener("mousedown", moveNoFast);
+  noBtn.addEventListener("touchstart", moveNoFast);
+
+  // auto jitter every 150ms
+  setInterval(moveNoFast, 150);
+
+  function startMusic() {
+    if (!musicStarted) {
+      yt.src += "&autoplay=1";
+      musicStarted = true;
+    }
+  }
+
+  function yesClick() {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background:#ffd6e7;
+        color:#d63384;
+        text-align:center;
+        font-family:'Comic Sans MS', cursive;
+      ">
+        <h1>Yayyy 💖🥰<br>You chose YES!</h1>
+      </div>
+    `;
+  }
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
